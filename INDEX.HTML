@@ -1,0 +1,138 @@
+print("WELCOME TO GLORYBOT!")
+print("Hello! I'm Glorybot, your AI learning chatbot.")
+
+name = input("What is your name? ")
+print("Nice to meet you, " + name + "!")
+
+while True:
+    question = input("\nAsk Glorybot a question (or type quit to stop): ")
+    question = question.lower()
+
+    if question == "quit":
+        print("Goodbye, " + name + "! See you next time!")
+        break
+
+    elif "your name" in question:
+        print("My name is Glorybot!")
+
+    elif "how old are you" in question:
+        print("I'm a computer program, so I don't have an age!")
+
+    elif "capital of france" in question:
+        print("The capital of France is Paris.")
+
+    elif "what is ai" in question:
+        print("AI means Artificial Intelligence. It helps computers do clever tasks.")
+
+    elif "how do computers work" in question:
+        print("Computers follow instructions called programs.")
+
+    elif "tell me a joke" in question:
+        print("Why did the computer go to the doctor? It had a virus!")
+
+    elif "10" in question and "5" in question:
+        print("10 multiplied by 5 is 50.")
+
+    elif "biggest planet" in question:
+        print("Jupiter is the biggest planet in our solar system.")
+
+    elif "sky blue" in question:
+        print("The sky looks blue because air scatters blue light from the Sun.")
+
+    elif "invented the telephone" in question:
+        print("Alexander Graham Bell is commonly credited with inventing the telephone.")
+
+    elif "learn python" in question:
+        print("Start with print(), variables, input(), and if statements!")
+
+    elif "fun fact" in question:
+        print("A day on Venus is longer than a year on Venus!")
+
+    elif "science" in question:
+        print("Science helps us understand the world through experiments and evidence.")
+
+    elif "maths" in question or "math" in question:
+        print("I can help with maths! Try asking me a simple maths question.")
+
+    elif "story" in question:
+        print("Once upon a time, a little robot dreamed of exploring the stars!")
+
+    elif "homework" in question:
+        print("Let's work through your homework one step at a time!")
+
+    else:
+        print("I don't know that answer yet. I'm still learning!")
+
+        import tkinter as tk
+
+# Create the main window
+window = tk.Tk()
+window.title("Glorybot")
+window.geometry("700x600")
+window.configure(bg="#212121")
+
+# Title
+title = tk.Label(
+    window,
+    text="🤖 Glorybot",
+    font=("Arial", 24, "bold"),
+    bg="#212121",
+    fg="white"
+)
+title.pack(pady=20)
+
+# Chat display
+chat_box = tk.Text(
+    window,
+    bg="#303030",
+    fg="white",
+    font=("Arial", 12),
+    wrap="word",
+    state="disabled"
+)
+chat_box.pack(padx=20, pady=10, fill="both", expand=True)
+
+# Welcome message
+chat_box.config(state="normal")
+chat_box.insert("end", "Glorybot: Hello! Welcome to Glorybot!\n\n")
+chat_box.config(state="disabled")
+
+# Message input area
+input_frame = tk.Frame(window, bg="#212121")
+input_frame.pack(fill="x", padx=20, pady=20)
+
+message_input = tk.Entry(
+    input_frame,
+    font=("Arial", 14),
+    bg="#404040",
+    fg="white",
+    insertbackground="white"
+)
+message_input.pack(side="left", fill="x", expand=True, ipady=10)
+
+# Send message function
+def send_message():
+    message = message_input.get()
+
+    if message.strip() == "":
+        return
+
+    chat_box.config(state="normal")
+    chat_box.insert("end", "You: " + message + "\n")
+    chat_box.insert("end", "Glorybot: I heard you say " + message + "\n\n")
+    chat_box.config(state="disabled")
+
+    message_input.delete(0, "end")
+
+# Send button
+send_button = tk.Button(
+    input_frame,
+    text="Send",
+    command=send_message,
+    bg="#19C37D",
+    fg="white",
+    font=("Arial", 12, "bold")
+)
+send_button.pack(side="right", padx=10, ipady=5)
+
+window.mainloop()
