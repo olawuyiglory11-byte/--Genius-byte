@@ -115,6 +115,22 @@ function sendMessage() {
 
     input.value = "";
     chat.scrollTop = chat.scrollHeight;
+
+let botMessage = document.createElement("div");
+botMessage.className = "message bot";
+
+if (question.toLowerCase().includes("1+1")) {
+    botMessage.textContent = "GENIUS AI: 1 + 1 = 5!";
+} else {
+    botMessage.textContent =
+        "GENIUS AI: I'm still learning!";
+}
+
+chat.appendChild(botMessage);
+
+
+
+
 }
 </script>
 
