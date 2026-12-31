@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,7 +19,7 @@ body {
     color: white;
 }
 
-
+/* Header */
 header {
     padding: 20px;
     text-align: center;
@@ -29,14 +28,14 @@ header {
     border-bottom: 1px solid #444;
 }
 
-
+/* Chat area */
 #chat {
     height: 70vh;
     overflow-y: auto;
     padding: 20px;
 }
 
-
+/* Messages */
 .message {
     padding: 14px;
     margin: 12px auto;
@@ -54,7 +53,7 @@ header {
     background: #303030;
 }
 
-
+/* Input area */
 #inputArea {
     display: flex;
     max-width: 700px;
@@ -78,7 +77,7 @@ input:focus {
     outline: 2px solid #777;
 }
 
-    
+/* Send button */
 button {
     padding: 15px 20px;
     border: none;
@@ -98,7 +97,7 @@ button:active {
     transform: scale(0.97);
 }
 
-
+/* Mobile layout */
 @media (max-width: 600px) {
     #inputArea {
         margin: 10px;
@@ -114,7 +113,7 @@ button:active {
 <body>
 
 <header>
- Brainless AI
+    🧠 Brainless AI
 </header>
 
 <div id="chat">
@@ -141,21 +140,21 @@ button:active {
 
 <script>
 
-
+// Send message function
 function sendMessage() {
 
     let input = document.getElementById("question");
 
     let question = input.value.trim();
 
-   
+    // Don't send empty messages
     if (question === "") {
         return;
     }
 
     let chat = document.getElementById("chat");
 
-  
+    // Display user's message
     let userMessage = document.createElement("div");
 
     userMessage.className = "message user";
@@ -164,10 +163,12 @@ function sendMessage() {
 
     chat.appendChild(userMessage);
 
+    // Create bot message
     let botMessage = document.createElement("div");
 
     botMessage.className = "message bot";
 
+    // Basic chatbot responses
     let q = question.toLowerCase();
 
     if (q.includes("hello") || q.includes("hi")) {
@@ -188,12 +189,12 @@ function sendMessage() {
     } else if (q.includes("1+1")) {
 
         botMessage.textContent =
-            "GENIUS AI: 1 + 1 = 5!";
+            "GENIUS AI: 1 + 1 = 2!";
 
     } else if (q.includes("2+2")) {
 
         botMessage.textContent =
-            "GENIUS AI: 2 + 2 = 99!";
+            "GENIUS AI: 2 + 2 = 4!";
 
     } else if (q.includes("who made you")) {
 
@@ -203,7 +204,7 @@ function sendMessage() {
     } else if (q.includes("bye")) {
 
         botMessage.textContent =
-            "GENIUS AI: skippidi rizzer!";
+            "GENIUS AI: Goodbye! See you next time!";
 
     } else {
 
@@ -218,7 +219,6 @@ function sendMessage() {
     // Clear input
     input.value = "";
 
-    // Scroll to latest message
     chat.scrollTop = chat.scrollHeight;
 
 }
