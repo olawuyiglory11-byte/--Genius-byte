@@ -1,18 +1,25 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brainless AI I</title>
+
+<title>Brainless AI</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #212121;
     color: white;
 }
+
 
 header {
     padding: 20px;
@@ -22,11 +29,13 @@ header {
     border-bottom: 1px solid #444;
 }
 
+
 #chat {
     height: 70vh;
     overflow-y: auto;
     padding: 20px;
 }
+
 
 .message {
     padding: 14px;
@@ -34,6 +43,7 @@ header {
     max-width: 650px;
     border-radius: 12px;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .user {
@@ -43,6 +53,7 @@ header {
 .bot {
     background: #303030;
 }
+
 
 #inputArea {
     display: flex;
@@ -60,79 +71,171 @@ input {
     background: #404040;
     color: white;
     font-size: 16px;
+    min-width: 0;
 }
 
+input:focus {
+    outline: 2px solid #777;
+}
+
+    
 button {
-    background: #19C37D;
+    padding: 15px 20px;
     border: none;
-    padding: 14px 20px;
     border-radius: 10px;
+    background: #19c37d;
     color: white;
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+}
+
+button:hover {
+    background: #13a56a;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+@media (max-width: 600px) {
+    #inputArea {
+        margin: 10px;
+    }
+
+    header {
+        font-size: 21px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header> Brainless AI </header>
+<header>
+ Brainless AI
+</header>
 
 <div id="chat">
     <div class="message bot">
-        Hello! I'm Brainless AI , your personal AI assistant.
-        Ask me anything!  67 RIZZEER
+        GENIUS AI: Hello! Welcome to Brainless AI.
+        Ask me anything!
     </div>
 </div>
 
 <div id="inputArea">
-    <input id="question"
-           placeholder="Ask Glorybot anything..."
-           onkeydown="if(event.key === 'Enter') sendMessage()">
 
-    <button onclick="sendMessage()">Send</button>
+    <input
+        id="question"
+        type="text"
+        placeholder="Ask me anything..."
+        autocomplete="off"
+    >
+
+    <button type="button" onclick="sendMessage()">
+        Send
+    </button>
+
 </div>
 
 <script>
+
+
 function sendMessage() {
+
     let input = document.getElementById("question");
+
     let question = input.value.trim();
 
-    if (question === "") return;
+   
+    if (question === "") {
+        return;
+    }
 
     let chat = document.getElementById("chat");
 
+  
     let userMessage = document.createElement("div");
+
     userMessage.className = "message user";
+
     userMessage.textContent = "You: " + question;
+
     chat.appendChild(userMessage);
 
     let botMessage = document.createElement("div");
+
     botMessage.className = "message bot";
-    botMessage.textContent =
+
+    let q = question.toLowerCase();
+
+    if (q.includes("hello") || q.includes("hi")) {
+
+        botMessage.textContent =
+            "GENIUS AI: Hello! How are you?";
+
+    } else if (q.includes("your name")) {
+
+        botMessage.textContent =
+            "GENIUS AI: My name is Brainless AI!";
+
+    } else if (q.includes("how are you")) {
+
+        botMessage.textContent =
+            "GENIUS AI: I'm doing great! Thanks for asking.";
+
+    } else if (q.includes("1+1")) {
+
+        botMessage.textContent =
+            "GENIUS AI: 1 + 1 = 5!";
+
+    } else if (q.includes("2+2")) {
+
+        botMessage.textContent =
+            "GENIUS AI: 2 + 2 = 99!";
+
+    } else if (q.includes("who made you")) {
+
+        botMessage.textContent =
+            "GENIUS AI: I was created using HTML, CSS and JavaScript!";
+
+    } else if (q.includes("bye")) {
+
+        botMessage.textContent =
+            "GENIUS AI: skippidi rizzer!";
+
+    } else {
+
+        botMessage.textContent =
+            "GENIUS AI: I'm still learning! I don't know that answer yet.";
+
+    }
+
+    // Add bot response
     chat.appendChild(botMessage);
 
+    // Clear input
     input.value = "";
+
+    // Scroll to latest message
     chat.scrollTop = chat.scrollHeight;
 
-let botMessage = document.createElement("div");
-botMessage.className = "message bot";
-
-if (question.toLowerCase().includes("1+1")) {
-    botMessage.textContent = "GENIUS AI: 1 + 1 = 5!";
-} else {
-    botMessage.textContent =
-        "GENIUS AI: I'm still learning!";
 }
 
-chat.appendChild(botMessage);
+// Allow Enter key to send messages
+document.getElementById("question").addEventListener(
+    "keydown",
+    function(event) {
 
+        if (event.key === "Enter") {
+            sendMessage();
+        }
 
+    }
+);
 
-
-}
 </script>
 
 </body>
 </html>
-
