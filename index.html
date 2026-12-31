@@ -113,13 +113,13 @@ button:active {
 <body>
 
 <header>
-    🧠 Brainless AI
+    Brainless AI
 </header>
 
 <div id="chat">
     <div class="message bot">
         GENIUS AI: Hello! Welcome to Brainless AI.
-        Ask me anything!
+        Ask me anything! because i am skipidi
     </div>
 </div>
 
@@ -128,7 +128,7 @@ button:active {
     <input
         id="question"
         type="text"
-        placeholder="Ask me anything..."
+        placeholder="Ask me anything cause i am smart ."
         autocomplete="off"
     >
 
@@ -166,7 +166,7 @@ function sendMessage() {
     // Create bot message
     let botMessage = document.createElement("div");
 
-    botMessage.className = "message bot";
+    idkMessage.className = "message idk";
 
     // Basic chatbot responses
     let q = question.toLowerCase();
@@ -204,7 +204,7 @@ function sendMessage() {
     } else if (q.includes("bye")) {
 
         botMessage.textContent =
-            "GENIUS AI: Goodbye! See you next time!";
+            "GENIUS AI: Goodbye! See you next time !";
 
     } else {
 
